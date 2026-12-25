@@ -34,5 +34,20 @@ body:
   - type: textarea
     id: log
     attributes:
-      label: Log, if it helps / 記錄檔（可以唔填）
-      description: It's in %LOCALAPPDATA%\io.github.klha829.outburst. Read it before pasting; it can contain folder and window names.
+      label: Logs / 記錄檔
+      description: |
+        1. In Outburst, open **Settings → About → Open logs**. / 喺 Outburst 開 **設定 → 關於 → 開啟記錄檔**。
+        2. Open `outburst.log` and `outburst-ui.log` in Notepad. Change your Windows user name, window titles and anything else private to `xxx`, then save a copy. / 用記事本打開，將 Windows 用戶名、視窗標題同其他私人資料改做 `xxx`，另存一份。
+        3. Drag the copies into this box. / 將嗰兩個檔拖入呢個格。
+
+        If Outburst doesn't start, paste `%LOCALAPPDATA%\io.github.klha829.outburst` into File Explorer's address bar. / 開唔到程式？將呢個路徑貼去檔案總管嘅網址列。
+      placeholder: Drag the files here, or say why you can't. / 將檔案拖嚟呢度；附唔到就講聲點解。
+    validations:
+      required: true
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send / 送出之前
+      options:
+        - label: I checked the logs and took out private details. / 我睇過記錄，已經遮走私人資料。
+          required: true
