@@ -1,6 +1,6 @@
 # Fetches build dependencies into vendor/ (git-ignored):
 #  - FFmpeg 8.1 LGPL shared dev build (headers, import libs, DLLs) from BtbN
-#  - ONNX Runtime (Microsoft's build) and the YAMNet sound model, for voice clips
+#  - ONNX Runtime (Microsoft's build), which runs the sound model in models/
 #  - libclang.dll for bindgen (from the official libclang wheel), so no system LLVM is needed
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -42,10 +42,5 @@ if (-not (Test-Path "$voice\onnxruntime.dll")) {
     Copy-Item "$src\ThirdPartyNotices.txt" "$voice\ONNXRUNTIME-NOTICES.txt"
     Copy-Item "$src\lib\onnxruntime.dll" $voice
     Remove-Item $zip, $tmp -Recurse -Force
-}
-# A tf2onnx conversion. Its scores match Google's own code and weights to 1e-5.
-if (-not (Test-Path "$voice\yamnet.onnx")) {
-    Invoke-WebRequest 'https://raw.githubusercontent.com/tensorflow/models/master/LICENSE' -OutFile "$voice\YAMNET-LICENSE.txt"
-    Get-Verified 'https://huggingface.co/zeropointnine/yamnet-onnx/resolve/ac2ca3bd45d12ec1f19f1144205ea529b4e9dedf/yamnet.onnx' "$voice\yamnet.onnx" '1510041dce24a2e9e84ec546807ac408ae496da6d1ed41bc3ccba649623f8e19'
 }
 Write-Host 'vendor/ ready. Copy vendor\ffmpeg\bin\*.dll next to built binaries to run them.'

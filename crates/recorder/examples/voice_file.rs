@@ -19,7 +19,8 @@ fn samples(path: &str) -> anyhow::Result<Vec<f32>> {
 }
 
 fn main() -> anyhow::Result<()> {
-    let mut classifier = Classifier::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../vendor/voice"))?;
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let mut classifier = Classifier::load_from(&root.join("vendor/voice/onnxruntime.dll"), &root.join("models/voice.onnx"))?;
     let cfg = Settings::default().voice_trigger();
     for path in std::env::args().skip(1) {
         let mut sources = path.split('+').map(samples).collect::<anyhow::Result<Vec<_>>>()?;

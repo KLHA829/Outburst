@@ -25,13 +25,17 @@ model for voice clips.
 - License: MIT (see `ONNXRUNTIME-LICENSE.txt` and `ONNXRUNTIME-NOTICES.txt`)
 - Source: https://github.com/microsoft/onnxruntime
 
-## YAMNet
+## Sound model
 
-`yamnet.onnx` is Google's YAMNet by Manoj Plakal and Dan Ellis, converted to ONNX.
+`voice.onnx` is `mn20_as` from EfficientAT by Florian Schmid, Khaled Koutini and
+Gerhard Widmer, trained further here to tell laughs, cheers, shouts and screams
+from coughs, sighs, crying and speech. No recordings are included.
 
-- License: Apache License 2.0 (see `YAMNET-LICENSE.txt`)
-- Original: https://github.com/tensorflow/models/tree/master/research/audioset/yamnet
-- Conversion: https://huggingface.co/zeropointnine/yamnet-onnx
+- License: MIT (see `EFFICIENTAT-LICENSE.txt`)
+- Original: https://github.com/fschmid56/EfficientAT
+- Trained further on [VocalSound](https://github.com/YuanGongND/vocalsound)
+  (CC BY-SA 4.0), [FSD50K](https://zenodo.org/records/4060432) (Creative Commons,
+  per recording) and [LibriSpeech](https://www.openslr.org/12) (CC BY 4.0)
 
 ## Rust crates
 

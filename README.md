@@ -89,12 +89,13 @@ You need Rust stable (MSVC) and the Visual Studio Build Tools.
 ```powershell
 git clone https://github.com/KLHA829/Outburst.git
 cd Outburst
-powershell -ExecutionPolicy Bypass -File scripts\setup.ps1   # FFmpeg, libclang, ONNX Runtime, YAMNet
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1   # FFmpeg, libclang, ONNX Runtime
 cargo build --release --locked -p outburst
 .\target\release\outburst.exe
 ```
 
-`setup.ps1` pins ONNX Runtime and the YAMNet model and checks their SHA-256.
+`setup.ps1` pins ONNX Runtime and checks its SHA-256. The sound model is in
+[`models/`](models).
 Run the tests with `cargo test --locked -p outburst-recorder -p outburst --lib --bins`;
 `vendor\ffmpeg\bin` has to be on `PATH` for that.
 
@@ -111,7 +112,7 @@ finish, saves, then cools down so one team fight doesn't become five clips.
 | Before the moment | 20 s | Limited by the clip length in Settings |
 | After the moment | 5 s | At least. If the laughing goes on, the clip waits for it: up to 20 s more, within the clip length |
 | Cooldown | 30 s | Counted from the save |
-| Sensitivity | 50% | A YAMNet score of 0.2 |
+| Sensitivity | 50% | The line on the bars. Higher clips more, and gets more wrong |
 | Learn from my clips | On | See [below](#learning-from-your-clips) |
 | Sounds | Laughter, cheering, shouting, screaming | Gasps are off: ordinary breathing sets them off |
 
@@ -181,33 +182,29 @@ least 3 clips say something about it, and never more than 25 points away.
 | Press the hotkey just after a sound that scored a bit too low | It missed one | 0.4 |
 | Leave it alone | Nothing | |
 
-I simulated users on ESC-50: they reacted to clips from half of the sounds, and
-I measured on the other half. Averages of 400 random splits:
-
-| Simulated user | Laughs caught | False clips |
-|---|---|---|
-| Crying baby nearby, deletes the bad clips | 70% → 62% | 60% → **44%** |
-| Sensitivity set too low (25%), uses the hotkey | 48% → **57%** | 1% → 2% |
-| Cats and dogs nearby, deletes the bad clips | 70% → 71% | 4% → 4% |
-
 It picks a better line; it doesn't teach the model new sounds. When a baby and a
 laugh score the same, fewer false clips also means fewer laughs.
 
 ### What I measured
 
-| Test | Result |
-|---|---|
-| 40 recorded laughs | **27 / 40** caught |
-| The same laughs, with equally loud speech on the other source | **27 / 40** caught |
-| The same, if both sources are mixed first | 15 / 40 caught |
-| About 8 minutes of recorded speech | **0** clips |
-| False clips from other sounds | crying babies 6 / 10, coughing 3 / 20, clapping 1 / 20 |
-| Time to score one source | 2–3 ms on one CPU thread |
+| Recordings | Before (0.9.0) | Now |
+|---|---|---|
+| 599 laughs from [VocalSound](https://github.com/YuanGongND/vocalsound) | 40% caught | **95%** |
+| 40 laughs from [ESC-50](https://github.com/karolpiczak/ESC-50) | 25 caught | **39** |
+| Laughs in [FSD50K](https://zenodo.org/records/4060432) | 38% caught | **74%** |
+| Cheering in FSD50K | 28% | **90%** |
+| Shouting in FSD50K | 2% | **44%** |
+| Screaming in FSD50K | 48% | **74%** |
+| Other FSD50K sounds that would make a clip | **0.8%** | 1.9% |
+| 2.7 hours of read speech ([LibriSpeech](https://www.openslr.org/12)) | **0** false clips | 2 |
+| Time to score one source | 2–3 ms | About 11 ms on one CPU thread |
 
-Laughs and other sounds are from [ESC-50](https://github.com/karolpiczak/ESC-50), speech from LibriSpeech.
+None of these recordings were used to train the model. I did use part of them to
+choose the lines, so expect real use to be somewhat worse.
 
-**Limits.** These are recordings, not real calls. I have not measured cheering,
-shouting or screaming, and about one laugh in three was missed. Keep using the
+**Limits.** These are recordings, not real calls. More than half of the shouts
+were missed. Clapping made a clip in 11 of 40 recordings, a crying baby in 6,
+and roosters, hens and sheep can too. Keep using the
 hotkey for clips you can't afford to lose. To try your own recordings, see
 [`voice_file.rs`](crates/recorder/examples/voice_file.rs).
 
@@ -226,7 +223,7 @@ More in [PRIVACY.md](PRIVACY.md).
 
 - [Architecture](ARCHITECTURE.md): how a laugh becomes a clip, and why it's built this way.
 - [Privacy](PRIVACY.md): what is captured, kept and sent.
-- [Third-party notices](THIRD_PARTY_NOTICES.md): FFmpeg, ONNX Runtime, YAMNet and Rust crates.
+- [Third-party notices](THIRD_PARTY_NOTICES.md): FFmpeg, ONNX Runtime, the sound model and Rust crates.
 
 ## License
 

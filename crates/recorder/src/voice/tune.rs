@@ -1,8 +1,8 @@
 //! Finds a threshold that suits one user, from what they did with their clips.
 //!
-//! YAMNet's scores aren't calibrated between sounds, so each sound gets its
-//! own. There are only ever a few examples, so this fits a single number and
-//! the slider in Settings is the starting point: it takes several clips that
+//! Voices and microphones differ, so each sound gets its own. There are only
+//! ever a few examples, so this fits a single number and the slider in
+//! Settings is the starting point: it takes several clips that
 //! agree to move away from it, and there's a limit to how far.
 
 /// A clip the user has shown an opinion about.

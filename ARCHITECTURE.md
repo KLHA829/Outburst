@@ -9,7 +9,7 @@ the voice part is new here.
 flowchart LR
     Mic["Microphone"] -->|"WASAPI"| R1["16 kHz mono ring, 5 s"]
     App["Discord"] -->|"WASAPI process loopback"| R2["16 kHz mono ring, 5 s"]
-    R1 --> Y["YAMNet, every 0.48 s"]
+    R1 --> Y["Sound model, every 0.48 s"]
     R2 --> Y
     Y -->|"5 scores per source"| T["Smooth each source, take the highest"]
     T -->|"Below threshold"| T
@@ -45,7 +45,7 @@ the window frees the browser engine and leaves recording running.
 | [`crates/encode`](crates/encode) | GPU colour conversion, video and AAC encoding, MP4 writing |
 | [`crates/recorder`](crates/recorder) | Pipeline, audio capture, replay buffer, hotkeys, popup, settings |
 | [`crates/recorder/src/voice/capture.rs`](crates/recorder/src/voice/capture.rs) | Voice sources, resampling, ring buffers, levels |
-| [`crates/recorder/src/voice/classify.rs`](crates/recorder/src/voice/classify.rs) | ONNX Runtime, YAMNet and the detector thread |
+| [`crates/recorder/src/voice/classify.rs`](crates/recorder/src/voice/classify.rs) | ONNX Runtime, the sound model and the detector thread |
 | [`crates/recorder/src/voice/trigger.rs`](crates/recorder/src/voice/trigger.rs) | Threshold, delay and cooldown, with no audio or clock in it |
 | [`crates/recorder/src/voice/tune.rs`](crates/recorder/src/voice/tune.rs) | Fits one sound's threshold to the user's examples |
 | [`app/src/moments.rs`](app/src/moments.rs) | Where the moment is in each clip, and what to review after a game |

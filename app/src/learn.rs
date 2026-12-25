@@ -58,6 +58,21 @@ struct Entry {
 #[serde(transparent)]
 struct Memory(Vec<Entry>);
 
+/// The file. Scores of another sound model mean something else, so those
+/// examples are left behind.
+#[derive(Serialize, Deserialize)]
+struct Stored<M> {
+    model: u32,
+    clips: M,
+}
+
+/// Goes up with every new sound model. The first one's file had no number.
+const MODEL: u32 = 2;
+
+fn read(file: &[u8]) -> Option<Memory> {
+    serde_json::from_slice::<Stored<Memory>>(file).ok().filter(|s| s.model == MODEL).map(|s| s.clips)
+}
+
 /// Clips to remember. The oldest go first, so it follows changing habits.
 const KEEP: usize = 200;
 /// Newest examples used for each sound.
@@ -159,11 +174,11 @@ fn now() -> u64 {
 fn with<T>(change: impl FnOnce(&mut Memory) -> (T, bool)) -> T {
     let mut guard = MEMORY.lock().unwrap();
     let m = guard.get_or_insert_with(|| {
-        std::fs::read(path()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+        std::fs::read(path()).ok().and_then(|b| read(&b)).unwrap_or_default()
     });
     let (out, changed) = change(m);
     if changed {
-        let json = serde_json::to_vec(m).unwrap_or_default();
+        let json = serde_json::to_vec(&Stored { model: MODEL, clips: &*m }).unwrap_or_default();
         if let Err(e) = std::fs::write(path(), json) {
             log::warn!("voice learning: {e}");
         }
@@ -307,7 +322,9 @@ mod tests {
     fn survives_a_restart() {
         let mut m = with_clips(1, 0.3);
         m.rate(&clip(0), Sign::Good, 1000);
-        let back: Memory = serde_json::from_slice(&serde_json::to_vec(&m).unwrap()).unwrap();
+        let file = |model| serde_json::to_vec(&Stored { model, clips: &m }).unwrap();
+        let back = read(&file(MODEL)).unwrap();
         assert_eq!((back.0[0].sign, back.0[0].sound), (Some(Sign::Good), Sound::Laughter));
+        assert!(read(&file(MODEL - 1)).is_none() && read(&serde_json::to_vec(&m).unwrap()).is_none(), "another model's scores");
     }
 }

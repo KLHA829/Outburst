@@ -1,4 +1,4 @@
-//! YAMNet on the CPU, about twice a second, on its own low-priority thread.
+//! The sound model on the CPU, about twice a second, on its own low-priority thread.
 
 use std::collections::VecDeque;
 use std::path::{Path, PathBuf};
@@ -13,39 +13,52 @@ use ort::value::TensorRef;
 use serde::Serialize;
 use windows::Win32::System::Threading::{GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_BELOW_NORMAL};
 
-use super::trigger::{Moment, Phase, Scores, Sound, Trigger, TriggerConfig};
+use super::trigger::{Moment, Phase, Scores, Trigger, TriggerConfig};
 use super::SampleRing;
 use crate::clock::now_100ns;
 
-/// What YAMNet needs for one row of scores: 0.975 s at 16 kHz.
-pub const WINDOW: usize = 15_600;
-/// Half its 0.96 s patch, so windows overlap like in its own examples.
+/// What the model hears at once: 2 s at 16 kHz.
+pub const WINDOW: usize = 32_000;
+/// How often it listens: every 0.48 s.
 pub const HOP: usize = 7_680;
 /// Scores kept for `Detector::peaks_since`, about half a minute.
 const HISTORY: usize = 64;
-const CLASSES: usize = 521;
-/// Rows of yamnet_class_map.csv, in the order of `Sound::ALL`.
-const CLASS_OF: [usize; Sound::ALL.len()] = [13, 61, 6, 11, 39];
+/// The model's own answer where each sound is worth a clip, in the order of
+/// `Sound::ALL`. Measured on recordings it wasn't trained on.
+const LINES: Scores = [0.65, 0.5, 0.5, 0.58, 0.2];
+/// Where those lines are put: the default sensitivity.
+const DEFAULT: f32 = 0.2;
 /// Peak below this (-60 dB) is silence; nothing to classify.
 const SILENCE: f32 = 0.001;
+
+/// Moves a probability so that `line` becomes the default threshold. Sounds the
+/// model is more careful about can then share one sensitivity.
+fn calibrated(p: f32, line: f32) -> f32 {
+    let odds = |x: f32| x.clamp(1e-6, 1.0 - 1e-6) / (1.0 - x.clamp(1e-6, 1.0 - 1e-6));
+    let o = odds(p) / odds(line) * odds(DEFAULT);
+    o / (1.0 + o)
+}
 
 pub struct Classifier {
     session: Session,
 }
 
 impl Classifier {
-    /// `dir` holds onnxruntime.dll and yamnet.onnx. The full path matters:
+    /// `dir` holds onnxruntime.dll and voice.onnx. The full path matters:
     /// Windows has an older onnxruntime.dll of its own in System32.
     pub fn load(dir: &Path) -> Result<Self> {
-        let (dll, model) = (dir.join("onnxruntime.dll"), dir.join("yamnet.onnx"));
-        for f in [&dll, &model] {
+        Self::load_from(&dir.join("onnxruntime.dll"), &dir.join("voice.onnx"))
+    }
+
+    pub fn load_from(dll: &Path, model: &Path) -> Result<Self> {
+        for f in [dll, model] {
             ensure!(f.is_file(), "{} is missing", f.display());
         }
         // Only the first call in a process does anything.
-        ort::init_from(&dll).map_err(|e| anyhow!("onnxruntime.dll: {e}"))?.with_telemetry(false).commit();
+        ort::init_from(dll).map_err(|e| anyhow!("onnxruntime.dll: {e}"))?.with_telemetry(false).commit();
         // One thread, which is this one: no pool that could compete with a game.
-        let session = (|| Session::builder()?.with_intra_threads(1)?.with_inter_threads(1)?.commit_from_file(&model))()
-            .map_err(|e: ort::Error| anyhow!("yamnet.onnx: {e}"))?;
+        let session = (|| Session::builder()?.with_intra_threads(1)?.with_inter_threads(1)?.commit_from_file(model))()
+            .map_err(|e: ort::Error| anyhow!("voice.onnx: {e}"))?;
         Ok(Self { session })
     }
 
@@ -58,8 +71,8 @@ impl Classifier {
         let input = TensorRef::from_array_view(([WINDOW], window))?;
         let out = self.session.run(ort::inputs![input])?;
         let (_, all) = out[0].try_extract_tensor::<f32>()?;
-        ensure!(all.len() == CLASSES, "expected {CLASSES} scores, got {}", all.len());
-        Ok(CLASS_OF.map(|i| all[i]))
+        ensure!(all.len() == LINES.len(), "expected {} scores, got {}", LINES.len(), all.len());
+        Ok(std::array::from_fn(|i| calibrated(all[i], LINES[i])))
     }
 }
 
@@ -191,4 +204,31 @@ fn watch(
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_line_becomes_the_default_sensitivity() {
+        for line in [0.05, 0.5, 0.9] {
+            assert!((calibrated(line, line) - DEFAULT).abs() < 1e-4);
+            assert!(calibrated(line * 0.9, line) < DEFAULT && calibrated(1.0, line) > 0.99 && calibrated(0.0, line) < 0.01);
+        }
+        assert!((calibrated(0.37, DEFAULT) - 0.37).abs() < 1e-4, "same line, same score");
+    }
+
+    /// Needs vendor\\ from scripts\\setup.ps1, like the build itself.
+    #[test]
+    fn the_model_loads_and_ignores_noise() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut c = Classifier::load_from(&root.join("vendor/voice/onnxruntime.dll"), &root.join("models/voice.onnx")).unwrap();
+        assert_eq!(c.scores(&vec![0.0; WINDOW]).unwrap(), Scores::default());
+        let mut seed = 1u32;
+        let hiss: Vec<f32> = (0..WINDOW).map(|_| { seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223); (seed >> 16) as f32 / 65_536.0 * 0.04 - 0.02 }).collect();
+        let s = c.scores(&hiss).unwrap();
+        assert!(s.iter().all(|x| x.is_finite() && *x < DEFAULT), "{s:?}");
+        assert!(c.scores(&[0.0; 10]).is_err());
+    }
 }

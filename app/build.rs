@@ -1,7 +1,7 @@
 fn main() {
     // FFmpeg, ONNX Runtime and the sound model must sit next to the binary for dev runs; the
     // installer ships them via bundle.resources.
-    let folders = ["../vendor/ffmpeg/bin", "../vendor/voice"];
+    let folders = ["../vendor/ffmpeg/bin", "../vendor/voice", "../models"];
     let out = std::path::PathBuf::from(std::env::var("OUT_DIR").unwrap());
     // OUT_DIR = target/<profile>/build/<pkg>[/<hash>]/out -> target/<profile>
     if let Some(profile_dir) = out.ancestors().find(|p| p.ends_with("build")).and_then(|p| p.parent()) {
@@ -11,7 +11,8 @@ fn main() {
                 let name = p.file_name().unwrap().to_string_lossy().to_string();
                 if name.ends_with(".dll") || name.ends_with(".onnx") || name == "ffmpeg.exe" {
                     let dst = profile_dir.join(&name);
-                    if !dst.exists() {
+                    let size = |p: &std::path::Path| p.metadata().map(|m| m.len()).ok();
+                    if size(&dst) != size(&p) {
                         let _ = std::fs::copy(&p, dst);
                     }
                 }

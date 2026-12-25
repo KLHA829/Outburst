@@ -45,7 +45,7 @@ checks are removed. I don't run a server and receive none of this.
 [GitHub issues](https://github.com/KLHA829/Outburst/issues) are public: leave
 out private clips and names, and read a log before you attach it.
 
-`scripts\setup.ps1` downloads build files from GitHub, Hugging Face and PyPI.
+`scripts\setup.ps1` downloads build files from GitHub and PyPI.
 That happens when you build, not when you use the app. The installer downloads
 Microsoft's WebView2 only if Windows doesn't have it.
 
