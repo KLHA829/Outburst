@@ -1,0 +1,38 @@
+name: Something doesn't work / 有嘢唔正常
+description: Report a bug in Outburst. English or 中文 are both fine.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Leave out private clips, names and webhook addresses.
+        **呢頁係公開嘅。** 唔好貼私人片段、真名或者 Webhook 網址。
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? / 發生咩事？你預期係點？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I make it happen? / 點樣可以重現？
+  - type: input
+    id: version
+    attributes:
+      label: Outburst version / 版本
+      placeholder: "0.9.0"
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Windows version and graphics card / Windows 版本同顯示卡
+      placeholder: Windows 11 24H2, RTX 4060
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log, if it helps / 記錄檔（可以唔填）
+      description: It's in %LOCALAPPDATA%\io.github.klha829.outburst. Read it before pasting; it can contain folder and window names.

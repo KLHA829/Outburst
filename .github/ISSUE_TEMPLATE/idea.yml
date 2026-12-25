@@ -1,0 +1,10 @@
+name: An idea / 有個諗法
+description: Suggest something for Outburst.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like it to do, and when would you use it? / 想佢做到咩？幾時會用？
+    validations:
+      required: true

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Outburst",
+  "version": "0.9.0",
+  "identifier": "io.github.klha829.outburst",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "KLHA829",
+    "shortDescription": "Saves a clip when you laugh",
+    "longDescription": "Outburst keeps the last minutes of your screen in memory and saves a clip by itself when you or your friends laugh, cheer, shout or scream. Unofficial fork of Hindsight.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../vendor/ffmpeg/bin/avcodec-62.dll": "avcodec-62.dll",
+      "../vendor/ffmpeg/bin/avdevice-62.dll": "avdevice-62.dll",
+      "../vendor/ffmpeg/bin/avfilter-11.dll": "avfilter-11.dll",
+      "../vendor/ffmpeg/bin/avformat-62.dll": "avformat-62.dll",
+      "../vendor/ffmpeg/bin/avutil-60.dll": "avutil-60.dll",
+      "../vendor/ffmpeg/bin/swresample-6.dll": "swresample-6.dll",
+      "../vendor/ffmpeg/bin/swscale-9.dll": "swscale-9.dll",
+      "../vendor/ffmpeg/bin/ffmpeg.exe": "ffmpeg.exe",
+      "../vendor/voice/onnxruntime.dll": "onnxruntime.dll",
+      "../vendor/voice/yamnet.onnx": "yamnet.onnx",
+      "../vendor/voice/ONNXRUNTIME-LICENSE.txt": "ONNXRUNTIME-LICENSE.txt",
+      "../vendor/voice/ONNXRUNTIME-NOTICES.txt": "ONNXRUNTIME-NOTICES.txt",
+      "../vendor/voice/YAMNET-LICENSE.txt": "YAMNET-LICENSE.txt",
+      "../vendor/ffmpeg/LICENSE.txt": "FFMPEG-LICENSE.txt",
+      "../licenses/GPL-3.0.txt": "GPL-3.0.txt",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+      "../LICENSE": "LICENSE.txt",
+      "../THIRD_PARTY_LICENSES.txt": "THIRD_PARTY_LICENSES.txt"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English", "TradChinese"],
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "installer-hooks.nsh"
+      }
+    },
+    "copyright": "Based on Hindsight, (c) 2026 TheOriUHD. Changes (c) 2026 KLHA829.",
+    "category": "Video",
+    "homepage": "https://github.com/KLHA829/Outburst"
+  }
+}

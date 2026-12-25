@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Outburst</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+      <symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 10v4M8 6.5v11M12 3.5v17M16 7.5v9M20 10v4"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+      <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-good" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8a2.5 2.5 0 0 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.1 7A2 2 0 0 1 17.9 20H7"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 11h8"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+    </defs>
+  </svg>
+
+  <aside class="side">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" class="logo" aria-hidden="true">
+        <path d="M36.3 16L39.4 4.5M43.7 20.3L46.4 17.6M48 27.7L56.1 25.5M48 36.3L50.4 36.9M43.7 43.7L51.4 51.4M36.3 48L37.5 52.6M27.7 48L24.6 59.5M20.3 43.7L18.1 45.9M16 36.3L7.2 38.6M16 27.7L12 26.7M20.3 20.3L12.9 12.9M27.7 16L26.4 11" stroke-width="4.4" stroke-linecap="round" fill="none" stroke="var(--accent)"/>
+        <path d="M28 25.8L28 38.3L38.9 32z" stroke-width="2.8" stroke-linejoin="round" fill="currentColor" stroke="currentColor"/>
+      </svg>
+      Outburst
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="clips"><svg class="ic"><use href="#i-film"/></svg><span>Clips</span><span class="count" id="nav-count"></span></button>
+      <div class="games" id="games"></div>
+      <button class="nav-item" data-view="voice" id="nav-voice"><svg class="ic"><use href="#i-voice"/></svg><span>Voice</span><i class="live-dot" title="The microphone is on"></i></button>
+      <button class="nav-item" data-view="settings"><svg class="ic"><use href="#i-gear"/></svg><span>Settings</span></button>
+    </nav>
+
+    <section class="rec" id="rec">
+      <div class="rec-state"><span class="dot"></span><span id="rec-state">Starting</span></div>
+      <dl class="rec-meta" id="rec-meta"></dl>
+      <button class="btn primary block" id="save-clip">Save clip<kbd id="save-key">F8</kbd></button>
+      <button class="btn block" id="toggle-rec">Pause recording</button>
+      <button class="btn block" id="auto-clip" aria-pressed="false" title="Saves a clip by itself when someone laughs, cheers, shouts or screams. Also resumes recording."><svg class="ic"><use href="#i-voice"/></svg><span>Voice auto clip</span><b id="auto-clip-state"></b></button>
+    </section>
+    <footer class="credit">Based on <a href="#" data-url="https://github.com/TheOriUHD/hindsight">Hindsight</a></footer>
+  </aside>
+
+  <main>
+    <!-- Library -->
+    <section id="view-clips" class="view active">
+      <header class="head">
+        <h1 id="clips-title">All clips</h1>
+        <span class="sub" id="clip-count"></span>
+        <div class="spacer"></div>
+        <button class="btn primary" id="join-go" hidden></button>
+        <button class="btn" id="join">Join clips</button>
+        <button class="btn" id="open-folder"><svg class="ic"><use href="#i-folder"/></svg>Open folder</button>
+      </header>
+      <div class="tonight" id="tonight" hidden>
+        <div class="tonight-thumbs" id="tonight-thumbs"></div>
+        <div class="lbl"><b id="tonight-title"></b><small id="tonight-sub"></small></div>
+        <button class="btn" id="tonight-no">Not now</button>
+        <button class="btn primary" id="tonight-go"><svg class="ic"><use href="#i-play"/></svg>Review them</button>
+      </div>
+      <div class="days" id="days"></div>
+      <div class="empty" id="empty" hidden>
+        <h2>No clips yet</h2>
+        <p>Outburst keeps the last <b id="empty-secs">60</b> seconds of your screen.<br />Press <kbd id="empty-key">F8</kbd> in a game to save them here.</p>
+      </div>
+    </section>
+
+    <!-- Player -->
+    <section id="view-player" class="view player">
+      <header class="head">
+        <button class="icon-btn" id="p-back" title="Back to clips (Esc)"><svg class="ic"><use href="#i-back"/></svg></button>
+        <input class="title-edit" id="p-title" spellcheck="false" title="Click to rename" />
+        <span class="sub" id="p-meta"></span>
+        <div class="spacer"></div>
+        <button class="btn primary" id="p-discord" title="Post the selection to your Discord channel (P)"><svg class="ic"><use href="#i-send"/></svg><span>Discord</span></button>
+        <button class="btn" id="p-dm" title="Copy the selection for a Discord direct message (C)"><svg class="ic"><use href="#i-chat"/></svg><span>Message</span></button>
+        <button class="icon-btn" id="p-fav" title="Favourite (F)"><svg class="ic"><use href="#i-star"/></svg></button>
+        <button class="icon-btn" id="p-copy" title="Copy to clipboard (Ctrl+C)"><svg class="ic"><use href="#i-copy"/></svg></button>
+        <button class="icon-btn" id="p-external" title="Open in default player"><svg class="ic"><use href="#i-external"/></svg></button>
+        <button class="icon-btn" id="p-folder" title="Show in folder"><svg class="ic"><use href="#i-folder"/></svg></button>
+        <button class="icon-btn danger" id="p-delete" title="Move to Recycle Bin"><svg class="ic"><use href="#i-trash"/></svg></button>
+      </header>
+
+      <div class="stage">
+        <div class="frame">
+          <video id="video" preload="auto"></video>
+          <video id="scrub" class="scrub" preload="auto" muted></video>
+          <div class="video-error" id="video-error" hidden>
+            <p>This clip's codec can't be previewed here.</p>
+            <button class="btn" id="p-external2">Open in default player</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button class="icon-btn play" id="p-play" title="Play / pause (Space)"><svg class="ic"><use href="#i-play"/></svg></button>
+        <span class="clock"><span id="p-time">0:00.0</span><span class="of"> / <span id="p-dur">0:00.0</span></span></span>
+        <div class="track" id="track">
+          <div class="strip" id="strip"></div>
+          <div class="shade" id="shade-l"></div>
+          <div class="shade" id="shade-r"></div>
+          <div class="sel" id="sel"></div>
+          <div class="handle start" id="h-start" title="In point (I)"></div>
+          <div class="handle end" id="h-end" title="Out point (O)"></div>
+          <div class="playhead" id="playhead"></div>
+          <button class="mark" id="p-mark" title="Go to the moment (M)" hidden><span></span></button>
+        </div>
+      </div>
+
+      <div class="edit-bar">
+        <span class="sub" id="p-range"></span>
+        <div class="spacer"></div>
+        <label class="check" title="Re-encodes so the cut lands on the exact frame. Off: instant, cuts at the nearest keyframe."><input type="checkbox" id="p-exact" /><span></span>Frame-accurate</label>
+        <button class="btn" id="p-trim"><svg class="ic"><use href="#i-cut"/></svg>Save selection</button>
+        <div class="export">
+          <span class="sub" id="p-export-hint"></span>
+          <input type="number" id="p-custom-mb" min="1" max="100000" step="1" value="100" title="Size limit in MB" hidden />
+          <select id="p-preset" title="Where it's going">
+            <optgroup label="Discord">
+              <option value="discord">Discord · 20 MB</option>
+              <option value="nitro-basic">Nitro Basic · 50 MB</option>
+              <option value="nitro">Nitro · 1 GB</option>
+            </optgroup>
+            <optgroup label="Messaging and email">
+              <option value="whatsapp">WhatsApp · 16 MB</option>
+              <option value="email">Email attachment · 25 MB</option>
+            </optgroup>
+            <optgroup label="Social">
+              <option value="x">X / Twitter · 512 MB</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option value="hq">High quality, no limit</option>
+              <option value="custom">Custom size</option>
+            </optgroup>
+          </select>
+          <select id="p-codec" title="H.264 plays everywhere. AV1 looks much better at the same size but needs a recent phone or PC to play.">
+            <option value="h264">H.264</option>
+            <option value="av1">AV1</option>
+          </select>
+          <label class="check" title="Crops the middle of the frame to 9:16 for TikTok, Shorts and Reels."><input type="checkbox" id="p-vertical" /><span></span>Vertical</label>
+          <button class="btn primary" id="p-export"><svg class="ic"><use href="#i-export"/></svg>Export</button>
+        </div>
+      </div>
+      <p class="keys"><kbd>Space</kbd> play <kbd>I</kbd><kbd>O</kbd> in / out <kbd>←</kbd><kbd>→</kbd> seek <kbd>M</kbd> moment <kbd>P</kbd> Discord <kbd>C</kbd> message <kbd>Ctrl</kbd><kbd>C</kbd> copy <kbd>Esc</kbd> back</p>
+    </section>
+
+    <!-- Voice -->
+    <section id="view-voice" class="view">
+      <header class="head">
+        <h1>Voice</h1>
+        <span class="sub voice-state" id="voice-state">Off</span>
+        <div class="spacer"></div>
+        <label class="toggle listen"><span>Listen</span><input type="checkbox" id="voice-on" /><i></i></label>
+      </header>
+      <div class="voice">
+        <div class="scope">
+          <canvas id="scope" aria-label="Loudness of your microphone and your voice app over the last seconds"></canvas>
+          <div class="scope-key"><span class="mic">You</span><span class="app" id="key-app">Discord</span></div>
+          <div class="scope-idle" id="voice-idle">
+            <button type="button" class="btn primary" id="voice-start">Turn on voice auto clip</button>
+            <span>Audio stays on this PC and isn't saved.</span>
+          </div>
+        </div>
+
+        <div class="srcs">
+          <article class="src" id="voice-mic">
+            <div class="src-head">
+              <span class="src-icon"><svg class="ic"><use href="#i-mic"/></svg></span>
+              <div class="src-title"><b>Your microphone</b><span class="src-state"></span></div>
+              <span class="src-db"></span>
+            </div>
+            <div class="meter" aria-hidden="true"><i></i><u></u></div>
+            <p class="src-hint"></p>
+            <select id="voice-device" aria-label="Microphone"></select>
+          </article>
+          <article class="src" id="voice-app">
+            <div class="src-head">
+              <span class="src-icon"><svg class="ic"><use href="#i-headset"/></svg></span>
+              <div class="src-title"><b id="voice-app-name">Discord</b><span class="src-state"></span></div>
+              <span class="src-db"></span>
+            </div>
+            <div class="meter" aria-hidden="true"><i></i><u></u></div>
+            <p class="src-hint"></p>
+            <select id="voice-app-select" aria-label="Voice app"></select>
+          </article>
+        </div>
+
+        <form class="settings" id="voice-form" autocomplete="off">
+          <h2>Detection</h2>
+          <div class="group detect" id="detect">
+            <div class="detect-head">
+              <span class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle id="ring-fill" cx="18" cy="18" r="15" pathLength="1"/></svg><b id="ring-text"></b></span>
+              <div class="lbl"><b id="detect-title"></b><small id="detect-sub"></small></div>
+              <button type="button" class="btn" id="detect-resume" hidden>Resume recording</button>
+            </div>
+            <div class="sounds" role="group" aria-label="Sounds to clip">
+              <label class="sound check" data-sound="laughter"><input type="checkbox" value="laughter" /><span></span><em>Laughter</em><i class="conf"><u></u></i><output>0%</output></label>
+              <label class="sound check" data-sound="cheering"><input type="checkbox" value="cheering" /><span></span><em>Cheering</em><i class="conf"><u></u></i><output>0%</output></label>
+              <label class="sound check" data-sound="shout"><input type="checkbox" value="shout" /><span></span><em>Shouting</em><i class="conf"><u></u></i><output>0%</output></label>
+              <label class="sound check" data-sound="screaming"><input type="checkbox" value="screaming" /><span></span><em>Screaming</em><i class="conf"><u></u></i><output>0%</output></label>
+              <label class="sound check" data-sound="gasp" title="Often mistakes breathing for a gasp"><input type="checkbox" value="gasp" /><span></span><em>Gasps<small>Often mistakes breathing for a gasp</small></em><i class="conf"><u></u></i><output>0%</output></label>
+            </div>
+            <ul class="recent" id="recent"></ul>
+          </div>
+
+          <h2>Clip</h2>
+          <div class="group">
+            <div class="span-row">
+              <div class="span"><div id="span-pre"><span id="span-pre-text"></span></div><b>Laugh</b><div id="span-post"><span id="span-post-text"></span></div></div>
+              <p id="span-note"></p>
+            </div>
+          <div class="row"><div class="lbl">Before the moment<small>What led up to it.</small></div>
+            <input type="range" name="voice_pre_secs" min="5" max="60" step="5" aria-label="Before the moment" /><output id="v-voice_pre_secs"></output></div>
+          <div class="row"><div class="lbl">After the moment<small>At least this long. If the laughing goes on, the clip waits for it, up to 20 s more.</small></div>
+            <input type="range" name="voice_delay_secs" min="0" max="15" step="1" aria-label="After the moment" /><output id="v-voice_delay_secs"></output></div>
+          <div class="row"><div class="lbl">Sensitivity<small>Moves the line on the bars above. Higher clips more often, with more false alarms.</small></div>
+            <input type="range" name="sensitivity" min="0" max="100" step="5" aria-label="Sensitivity" /><output id="v-sensitivity"></output></div>
+          <div class="row"><div class="lbl">Learn from my clips<small id="learn-note"></small></div>
+            <button type="button" class="btn small-btn" id="learn-reset" title="Forget what was learned and use the sensitivity above for every sound" hidden>Start over</button>
+            <label class="toggle"><input type="checkbox" name="voice_learn" aria-label="Learn from my clips" /><i></i></label></div>
+          <div class="row"><div class="lbl">Cooldown<small>Shortest time between two voice clips.</small></div>
+            <input type="range" name="voice_cooldown_secs" min="0" max="120" step="5" aria-label="Cooldown" /><output id="v-voice_cooldown_secs"></output></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="view-settings" class="view">
+      <header class="head">
+        <h1>Settings</h1>
+        <span class="sub" id="saved">Changes apply immediately</span>
+      </header>
+      <form id="settings" class="settings" autocomplete="off">
+        <h2>General</h2>
+        <div class="group">
+          <div class="row"><div class="lbl">Language<small lang="zh-TW">語言 / Language</small></div>
+            <select name="language">
+              <option value="auto">Same as Windows</option>
+              <option value="en" lang="en">English</option>
+              <option value="zh-TW" lang="zh-TW">繁體中文</option>
+            </select>
+          </div>
+        </div>
+
+        <h2>Capture</h2>
+        <div class="group">
+          <div class="row"><div class="lbl">Display<small>The screen that gets recorded.</small></div><select name="monitor" id="monitor"></select></div>
+          <div class="row"><div class="lbl">Resolution<small>Downscaling saves space and encoder time.</small></div>
+            <div class="seg">
+              <label><input type="radio" name="max_height" value="0" /><span>Native</span></label>
+              <label><input type="radio" name="max_height" value="1440" /><span>1440p</span></label>
+              <label><input type="radio" name="max_height" value="1080" /><span>1080p</span></label>
+              <label><input type="radio" name="max_height" value="720" /><span>720p</span></label>
+            </div>
+          </div>
+          <div class="row"><div class="lbl">Frame rate</div>
+            <div class="seg">
+              <label><input type="radio" name="fps" value="30" /><span>30</span></label>
+              <label><input type="radio" name="fps" value="60" /><span>60</span></label>
+              <label><input type="radio" name="fps" value="120" /><span>120</span></label>
+              <label><input type="radio" name="fps" value="144" /><span>144</span></label>
+              <label><input type="radio" name="fps" value="165" /><span>165</span></label>
+              <label><input type="radio" name="fps" value="240" /><span>240</span></label>
+            </div>
+          </div>
+          <div class="row"><div class="lbl">Quality<small id="quality-desc"></small></div>
+            <div class="seg">
+              <label><input type="radio" name="quality" value="balanced" /><span>Balanced</span></label>
+              <label><input type="radio" name="quality" value="high" /><span>High</span></label>
+              <label><input type="radio" name="quality" value="max" /><span>Max</span></label>
+            </div>
+          </div>
+          <div class="row"><div class="lbl">Codec<small>Auto picks the best your GPU supports: AV1, then HEVC, then H.264.</small></div>
+            <select name="codec">
+              <option value="auto">Auto</option>
+              <option value="av1">AV1</option>
+              <option value="hevc">HEVC</option>
+              <option value="h264">H.264</option>
+            </select>
+          </div>
+          <div class="row"><div class="lbl">Capture method<small id="capture-desc"></small></div>
+            <select name="capture_method">
+              <option value="auto">Automatic</option>
+              <option value="dxgi">Desktop Duplication</option>
+              <option value="wgc">Windows Graphics Capture</option>
+            </select>
+          </div>
+        </div>
+
+        <h2>Replay</h2>
+        <div class="group">
+          <div class="row"><div class="lbl">Clip length<small id="mem-hint"></small></div>
+            <select name="buffer_secs">
+              <option value="15">15 seconds</option>
+              <option value="30">30 seconds</option>
+              <option value="45">45 seconds</option>
+              <option value="60">1 minute</option>
+              <option value="90">90 seconds</option>
+              <option value="120">2 minutes</option>
+              <option value="180">3 minutes</option>
+              <option value="300">5 minutes</option>
+            </select>
+          </div>
+          <div class="row"><div class="lbl">Save clip<small>Keyboard combo or a mouse side button. Works in fullscreen games.</small></div><button type="button" class="btn hotkey" data-hotkey="hotkey" id="hotkey">F8</button></div>
+          <div class="row"><div class="lbl">Quick save<small>A second key that saves a shorter clip.</small></div>
+            <select name="quick_secs">
+              <option value="5">5 seconds</option>
+              <option value="10">10 seconds</option>
+              <option value="15">15 seconds</option>
+              <option value="20">20 seconds</option>
+              <option value="30">30 seconds</option>
+              <option value="45">45 seconds</option>
+            </select>
+            <button type="button" class="btn hotkey" data-hotkey="quick_hotkey" data-clearable></button>
+          </div>
+          <div class="row"><div class="lbl">Pause or resume<small>Stop recording without opening anything.</small></div><button type="button" class="btn hotkey" data-hotkey="pause_hotkey" data-clearable></button></div>
+          <label class="row toggle"><div class="lbl">Sound on save</div><input type="checkbox" name="save_sound" /><i></i></label>
+          <label class="row toggle"><div class="lbl">Popup on save<small>Slides in from the screen edge. Not visible in exclusive fullscreen.</small></div><input type="checkbox" name="save_overlay" /><i></i></label>
+          <label class="row toggle"><div class="lbl">Review after a game<small>A small card in the corner once you close a game that has new clips.</small></div><input type="checkbox" name="review_popup" /><i></i></label>
+        </div>
+
+        <h2>Auto clips</h2>
+        <div class="group">
+          <label class="row toggle"><div class="lbl">Turn on with a game<small>Recording and voice clips turn on when a game starts, and go back to how they were after it closes.</small></div><input type="checkbox" name="auto_game" /><i></i></label>
+          <div class="row sub-row apps-row" id="games-row"><div class="lbl">Other games<small>Most games are recognised. Add one here if it isn't.</small>
+              <div class="app-list" id="game-list"></div>
+            </div>
+            <select id="add-game" aria-label="Add a game"><option value="">Add an open program…</option></select>
+          </div>
+          <label class="row toggle"><div class="lbl">Counter-Strike 2<small>Uses Valve's official game events. Adds a small config file to the game's folder; restart CS2 after turning this on.</small></div><input type="checkbox" name="auto_cs2" /><i></i></label>
+          <label class="row toggle"><div class="lbl">Dota 2<small>Uses Valve's official game events. Adds a small config file to the game's folder; restart Dota 2 after turning this on.</small></div><input type="checkbox" name="auto_dota2" /><i></i></label>
+          <label class="row toggle"><div class="lbl">League of Legends<small>Uses Riot's Live Client Data API, which League runs on this PC during a game.</small></div><input type="checkbox" name="auto_lol" /><i></i></label>
+          <label class="row toggle"><div class="lbl">Clip my deaths too</div><input type="checkbox" name="auto_deaths" /><i></i></label>
+        </div>
+
+        <h2>Sharing</h2>
+        <div class="group">
+          <div class="row"><div class="lbl">Copy to clipboard<small id="copy-desc"></small></div>
+            <select name="copy_preset">
+              <option value="original">Original file</option>
+              <option value="discord">Discord · 20 MB</option>
+              <option value="nitro-basic">Nitro Basic · 50 MB</option>
+              <option value="nitro">Nitro · 1 GB</option>
+              <option value="whatsapp">WhatsApp · 16 MB</option>
+              <option value="email">Email attachment · 25 MB</option>
+              <option value="x">X / Twitter · 512 MB</option>
+              <option value="hq">High quality, no limit</option>
+            </select>
+          </div>
+          <div class="row"><div class="lbl">Discord channel<small id="discord-desc"></small></div><button type="button" class="btn" id="discord-set"></button></div>
+        </div>
+
+        <h2>Audio</h2>
+        <div class="group">
+          <label class="row toggle"><div class="lbl">Game and desktop audio</div><input type="checkbox" name="desktop_audio" /><i></i></label>
+          <div class="row sub-row" data-show="desktop"><div class="lbl">Record<small id="mode-desc"></small></div>
+            <div class="seg">
+              <label><input type="radio" name="desktop_mode" value="all" /><span>Everything</span></label>
+              <label><input type="radio" name="desktop_mode" value="apps" /><span>Selected apps</span></label>
+            </div>
+          </div>
+          <div class="row sub-row" data-show="desktop-all"><div class="lbl">Output device<small>Loopback of what plays on this device.</small></div><select name="output_device" id="output-device"></select></div>
+          <div class="row sub-row apps-row" data-show="desktop-apps">
+            <div class="lbl">Apps<small>Only these apps are recorded, each with what it spawns. Apps that aren't running yet are picked up when they start.</small>
+              <div class="app-list" id="app-list"></div>
+            </div>
+            <select id="add-app"><option value="">Add an app…</option></select>
+          </div>
+          <label class="row toggle"><div class="lbl">Microphone</div><input type="checkbox" name="microphone" /><i></i></label>
+          <div class="row sub-row" data-show="mic"><div class="lbl">Input device</div><select name="input_device" id="input-device"></select></div>
+          <label class="row toggle" data-show="multi"><div class="lbl">Separate tracks<small>Besides the mixed track, keep each source on its own track for editing.</small></div><input type="checkbox" name="separate_tracks" /><i></i></label>
+        </div>
+
+        <h2>Storage</h2>
+        <div class="group">
+          <div class="row"><div class="lbl">Clips folder<small class="path" id="out-dir"></small></div><button type="button" class="btn" id="pick-dir">Change</button></div>
+          <div class="row"><div class="lbl">Storage limit<small>Above this, the oldest clips go to the Recycle Bin. Favourites are never removed.</small></div>
+            <select name="storage_limit_gb">
+              <option value="0">No limit</option>
+              <option value="10">10 GB</option>
+              <option value="25">25 GB</option>
+              <option value="50">50 GB</option>
+              <option value="100">100 GB</option>
+              <option value="250">250 GB</option>
+              <option value="500">500 GB</option>
+            </select>
+          </div>
+          <label class="row toggle"><div class="lbl">Start with Windows<small>Starts quietly in the tray.</small></div><input type="checkbox" name="start_with_windows" /><i></i></label>
+        </div>
+
+        <h2>About</h2>
+        <div class="group">
+          <div class="row"><div class="lbl">Outburst <span id="version"></span>
+              <small>Based on <a href="#" data-url="https://github.com/TheOriUHD/hindsight">Hindsight</a>, © 2026 TheOriUHD. Unofficial and not endorsed by its author. No accounts. Clips stay on your PC unless you send them.</small>
+            </div>
+            <button type="button" class="btn" data-url="https://github.com/KLHA829/Outburst">GitHub</button>
+          </div>
+          <div class="row"><div class="lbl">License<small>Free for personal and other noncommercial use (PolyForm Noncommercial 1.0.0). Video encoding by FFmpeg under the LGPL.</small></div>
+            <button type="button" class="btn" data-url="https://github.com/KLHA829/Outburst/blob/main/LICENSE">License</button>
+          </div>
+          <div class="row"><div class="lbl">Privacy<small>What is captured, kept and sent.</small></div><button type="button" class="btn" data-url="https://github.com/KLHA829/Outburst/blob/main/PRIVACY.md">Privacy</button></div>
+          <div class="row"><div class="lbl">Report a problem<small>Opens GitHub, where reports are public. Nothing is attached by itself.</small></div><button type="button" class="btn" data-url="https://github.com/KLHA829/Outburst/issues/new/choose">Report a problem</button></div>
+          <div class="row"><div class="lbl">Logs<small>Stored on this PC and never sent.</small></div><button type="button" class="btn" id="open-logs">Open logs</button></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="discord">
+    <form method="dialog" id="discord-form" autocomplete="off">
+      <h2>Connect a Discord channel</h2>
+      <p class="sub">Clips you send appear there right away. Nothing is posted until you press the button.</p>
+      <ol class="steps">
+        <li>In Discord, open your server's settings, then Integrations, then Webhooks. You need permission to manage webhooks.</li>
+        <li>Make a new webhook, pick the channel and copy its address.</li>
+        <li>Paste it here.</li>
+      </ol>
+      <p class="sub">This is for channels on a server. For a direct message or group chat, use Message instead. It needs no setup.</p>
+      <label>Webhook address
+        <input type="password" id="discord-address" placeholder="https://discord.com/api/webhooks/…" spellcheck="false" maxlength="400" required />
+      </label>
+      <p class="sub">Anyone with this address can post to the channel, so treat it like a password. It's stored encrypted on this PC.</p>
+      <p class="sub" id="discord-result" role="alert"></p>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="discord-cancel">Cancel</button>
+        <button type="submit" class="btn primary" id="discord-connect">Connect</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Going through the clips after a game -->
+  <section class="review" id="review" hidden>
+    <div class="r-bars" id="r-bars"></div>
+    <div class="r-stage" id="r-stage">
+      <video id="r-video" preload="auto"></video>
+      <p class="r-error" id="r-error" hidden>This clip's codec can't be previewed here.</p>
+      <header class="r-head">
+        <div><span class="r-pick" id="r-top">Highlight</span><h1 id="r-what"></h1><span class="r-meta" id="r-meta"></span></div>
+        <button class="btn r-quiet" id="r-undo" hidden>Undo<kbd>Z</kbd></button>
+        <button class="btn r-quiet" id="r-close">Leave<kbd>Esc</kbd></button>
+      </header>
+      <footer class="r-foot">
+        <div class="r-track" id="r-track"><i id="r-fill"></i><u id="r-mark"></u></div>
+        <div class="r-actions">
+          <button class="btn" id="r-delete"><svg class="ic"><use href="#i-trash"/></svg>Delete<kbd>D</kbd></button>
+          <button class="btn" id="r-discord"><svg class="ic"><use href="#i-send"/></svg>Discord<kbd>P</kbd></button>
+          <button class="btn" id="r-dm" title="Copy for a Discord direct message"><svg class="ic"><use href="#i-chat"/></svg>Message<kbd>C</kbd></button>
+          <button class="btn primary" id="r-keep">Keep<kbd>K</kbd></button>
+        </div>
+      </footer>
+    </div>
+    <div class="r-end" id="r-end" hidden>
+      <h1 id="r-end-title"></h1>
+      <p id="r-end-sub"></p>
+      <div class="r-actions">
+        <button class="btn" id="r-end-undo">Undo the last one<kbd>Z</kbd></button>
+        <button class="btn primary" id="r-done">Done<kbd>Enter</kbd></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" hidden>
+    <div class="toast-row"><span id="toast-text"></span><button class="btn small-btn" id="toast-action" hidden></button><button class="btn small-btn" id="toast-cancel" hidden>Cancel</button></div>
+    <div class="bar"><i id="toast-bar"></i></div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script src="voice.js"></script>
+  <script src="review.js"></script>
+  <script src="discord.js"></script>
+</body>
+</html>
